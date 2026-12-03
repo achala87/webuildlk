@@ -1,0 +1,55 @@
+{
+  "domain": "pucsl.gov.lk",
+  "timestamp_utc": "2026-12-03T04:27:41Z",
+  "pages": [
+    {
+      "url": "https://www.pucsl.gov.lk",
+      "final_url": "https://www.pucsl.gov.lk/",
+      "http_status": 200,
+      "response_ms": 4156,
+      "title": "PUCSL",
+      "content_length": 332601,
+      "server": "",
+      "app_error_matches": [],
+      "error_snippet": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.pucsl.gov.lk/electricity/tariff/",
+      "final_url": "https://www.pucsl.gov.lk/electricity/tariff/",
+      "http_status": 200,
+      "response_ms": 1353,
+      "title": "Tariff | PUCSL",
+      "content_length": 328695,
+      "server": "",
+      "app_error_matches": [],
+      "error_snippet": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.pucsl.gov.lk/events/",
+      "final_url": "https://www.pucsl.gov.lk/events/",
+      "http_status": 200,
+      "response_ms": 1290,
+      "title": "Events | PUCSL",
+      "content_length": 340018,
+      "server": "",
+      "app_error_matches": [],
+      "error_snippet": "",
+      "error": ""
+    },
+    {
+      "url": "https://www.pucsl.gov.lk/electricity/tariff/public-consultation/",
+      "final_url": "https://www.pucsl.gov.lk/electricity/tariff/public-consultation/",
+      "http_status": 200,
+      "response_ms": 1282,
+      "title": "Public Consultation | PUCSL",
+      "content_length": 328083,
+      "server": "",
+      "app_error_matches": [],
+      "error_snippet": "",
+      "error": ""
+    }
+  ],
+  "db_error_visible": false
+}

@@ -1,0 +1,50 @@
+# Example GitHub Actions workflow: run the .gov.lk health check daily and commit results.
+# To use it, copy this file to .github/workflows/gov-health.yml at the repository root.
+# Note: GitHub-hosted runners are in US/EU data centres, so sites that filter
+# foreign/cloud IP ranges will look "down" from there too. A self-hosted runner
+# in Sri Lanka (runs-on: [self-hosted, sri-lanka]) gives a truer local view.
+name: gov-health
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # daily 01:17 UTC (06:47 Sri Lanka time)
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gov-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install requests matplotlib
+
+      - name: Run health check
+        working-directory: gov-health
+        env:
+          HEALTHCHECK_VANTAGE: github-actions-ubuntu-latest
+        run: python healthcheck.py --report
+
+      - name: Commit results
+        run: |
+          git config user.name "gov-health-bot"
+          git config user.email "gov-health-bot@users.noreply.github.com"
+          git add gov-health/results
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "gov-health: daily check $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi

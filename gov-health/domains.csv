@@ -1,0 +1,104 @@
+domain,name,sector
+cbsl.gov.lk,Central Bank of Sri Lanka,finance
+treasury.gov.lk,Ministry of Finance / General Treasury,finance
+erd.gov.lk,Department of External Resources,finance
+sec.gov.lk,Securities and Exchange Commission of Sri Lanka,finance
+pensions.gov.lk,Department of Pensions,finance
+naosl.gov.lk,National Audit Office,finance
+auditorgeneral.gov.lk,Auditor General's Department,finance
+wbb.gov.lk,Welfare Benefits Board (Aswesuma),finance
+samurdhi.gov.lk,Department of Samurdhi Development,finance
+valuationdept.gov.lk,Government Valuation Department,finance
+ird.gov.lk,Inland Revenue Department,revenue
+customs.gov.lk,Sri Lanka Customs,revenue
+excise.gov.lk,Excise Department of Sri Lanka,revenue
+statistics.gov.lk,Department of Census and Statistics,statistics
+survey.gov.lk,Survey Department,statistics
+pucsl.gov.lk,Public Utilities Commission of Sri Lanka,utilities
+nwsdb.gov.lk,National Water Supply and Drainage Board,utilities
+energy.gov.lk,Sri Lanka Sustainable Energy Authority,utilities
+powermin.gov.lk,Ministry of Power,utilities
+energymin.gov.lk,Ministry of Energy,utilities
+trc.gov.lk,Telecommunications Regulatory Commission,utilities
+slpost.gov.lk,Department of Posts (Sri Lanka Post),utilities
+dmt.gov.lk,Department of Motor Traffic,transport
+motortraffic.gov.lk,Department of Motor Traffic (alt),transport
+transport.gov.lk,Ministry of Transport and Highways,transport
+mot.gov.lk,Ministry of Transport (legacy host),transport
+railway.gov.lk,Sri Lanka Railways,transport
+rda.gov.lk,Road Development Authority,transport
+ntc.gov.lk,National Transport Commission,transport
+caa.gov.lk,Consumer Affairs Authority,trade
+health.gov.lk,Ministry of Health and Mass Media,health
+epid.gov.lk,Epidemiology Unit,health
+nmra.gov.lk,National Medicines Regulatory Authority,health
+hpb.health.gov.lk,Health Promotion Bureau,health
+nhsl.health.gov.lk,National Hospital of Sri Lanka,health
+moe.gov.lk,Ministry of Education,education
+mohe.gov.lk,"Ministry of Education, Higher Education and Vocational Education (higher-ed site)",education
+tvec.gov.lk,Tertiary and Vocational Education Commission,education
+dtet.gov.lk,Department of Technical Education and Training,education
+nsf.gov.lk,National Science Foundation,education
+nrc.gov.lk,National Research Council,education
+presidentsoffice.gov.lk,Presidential Secretariat,ministry
+pmoffice.gov.lk,Prime Minister's Office,ministry
+cabinetoffice.gov.lk,Cabinet Office,ministry
+pmd.gov.lk,President's Media Division,ministry
+mfa.gov.lk,"Ministry of Foreign Affairs, Foreign Employment and Tourism",ministry
+mea.gov.lk,Ministry of Foreign Affairs (legacy host),ministry
+moj.gov.lk,Ministry of Justice,ministry
+pubad.gov.lk,Ministry of Public Administration,ministry
+labour.gov.lk,Ministry of Labour,ministry
+agrimin.gov.lk,"Ministry of Agriculture, Livestock, Land and Irrigation",ministry
+fisheries.gov.lk,"Ministry of Fisheries, Aquatic and Ocean Resources",ministry
+industry.gov.lk,Ministry of Industries,ministry
+trade.gov.lk,"Ministry of Trade, Commerce, Food Security and Co-operative Development",ministry
+tourismmin.gov.lk,Ministry of Tourism (legacy host),ministry
+irrigation.gov.lk,Department of Irrigation,ministry
+env.gov.lk,Ministry of Environment,ministry
+documents.gov.lk,Department of Government Printing (Gazettes),government_services
+gic.gov.lk,Government Information Center,government_services
+gov.lk,Government of Sri Lanka portal,government_services
+info.gov.lk,Government information portal,government_services
+lankagate.gov.lk,Lanka Gate e-services,government_services
+dgi.gov.lk,Department of Government Information,government_services
+immigration.gov.lk,Department of Immigration and Emigration,government_services
+eta.gov.lk,Sri Lanka Electronic Travel Authorization,government_services
+drp.gov.lk,Department for Registration of Persons,government_services
+rgd.gov.lk,Registrar General's Department,government_services
+elections.gov.lk,Election Commission of Sri Lanka,government_services
+psc.gov.lk,Public Service Commission,government_services
+rti.gov.lk,Right to Information Commission,government_services
+ciaboc.gov.lk,Commission to Investigate Allegations of Bribery or Corruption,government_services
+ombudsman.gov.lk,Parliamentary Commissioner for Administration (Ombudsman),government_services
+npc.gov.lk,National Police Commission,government_services
+police.gov.lk,Sri Lanka Police,government_services
+attorneygeneral.gov.lk,Attorney General's Department,government_services
+lawnet.gov.lk,LawNet,government_services
+legaldraftsman.gov.lk,Legal Draftsman's Department,government_services
+cert.gov.lk,Sri Lanka CERT,government_services
+childprotection.gov.lk,National Child Protection Authority,government_services
+labourdept.gov.lk,Department of Labour,labour
+nhrdc.gov.lk,National Human Resource Development Council,labour
+sltda.gov.lk,Sri Lanka Tourism Development Authority,tourism
+edb.gov.lk,Export Development Board,trade
+doc.gov.lk,Department of Commerce,trade
+nipo.gov.lk,National Intellectual Property Office,trade
+coop.gov.lk,Department of Co-operative Development,trade
+cida.gov.lk,Construction Industry Development Authority,industry
+gsmb.gov.lk,Geological Survey and Mines Bureau,industry
+doa.gov.lk,Department of Agriculture,agriculture
+dea.gov.lk,Department of Export Agriculture,agriculture
+daph.gov.lk,Department of Animal Production and Health,agriculture
+cda.gov.lk,Coconut Development Authority,agriculture
+mahaweli.gov.lk,Mahaweli Authority of Sri Lanka,agriculture
+forestdept.gov.lk,Forest Department,environment
+dwc.gov.lk,Department of Wildlife Conservation,environment
+meteo.gov.lk,Department of Meteorology,environment
+dmc.gov.lk,Disaster Management Centre,environment
+nbro.gov.lk,National Building Research Organisation (redirects to nbri.gov.lk),environment
+uda.gov.lk,Urban Development Authority,housing
+nhda.gov.lk,National Housing Development Authority,housing
+archaeology.gov.lk,Department of Archaeology,culture
+museum.gov.lk,Department of National Museums,culture
+archives.gov.lk,Department of National Archives,culture
