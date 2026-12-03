@@ -1,0 +1,16 @@
+as_of,year,metric,value_lkr_bn,source,source_url,notes
+2024-12-31,2024,annual_vehicle_tax,50,Sri Lanka Customs DG Seevali Arukgoda (Daily FT),https://www.ft.lk/front-page/Sri-Lanka-Customs-creates-history-surpassing-annual-Rs-2-1-t-revenue-target/44-784242,Approximate; commercial/permit vehicles only
+2025-04-30,2025,ytd_vehicle_tax,136,Sri Lanka Customs to Committee on Public Finance,https://www.ft.lk/front-page/First-five-months-vehicle-registrations-top-73-000/44-777928,
+2025-06-19,2025,ytd_vehicle_tax,165,Sri Lanka Customs (Addl DG Arukgoda),https://www.sundaytimes.lk/250622/business-times/customs-collects-rs-165-bn-from-vehicle-imports-601743.html,~14000 vehicles since 1 Feb
+2025-07-31,2025,ytd_vehicle_tax,303,Sri Lanka Customs DG Sarath Nonis (Daily FT),https://www.ft.lk/front-page/Sri-Lanka-Customs-hits-record-Rs-231-b-in-July-collections/44-780155,Includes excise duty
+2025-10-14,2025,ytd_vehicle_tax,587.11,Sri Lanka Customs to Committee on Ways and Means,https://english.newsfirst.lk/2025/11/4/rs-587-bn-and-counting-vehicle-imports-power-sri-lanka%E2%80%99s-customs-revenue,37% of Customs revenue to date
+2025-10-30,2025,ytd_vehicle_tax,630,Sri Lanka Customs (Daily FT),https://www.ft.lk/front-page/Customs-marks-highest-Rs-2-t-in-tax-revenue-poised-to-surpass-2025-target/44-783785,
+2025-11-12,2025,ytd_vehicle_tax,680,Sri Lanka Customs DG Arukgoda (Daily FT),https://www.ft.lk/front-page/Sri-Lanka-Customs-creates-history-surpassing-annual-Rs-2-1-t-revenue-target/44-784242,
+2025-12-26,2025,ytd_vehicle_tax,870,Sri Lanka Customs (Daily FT),https://www.ft.lk/front-page/Sri-Lanka-Customs-revenue-continues-to-soar-exceeding-Rs-2-49-t/44-786260,Approximate
+2025-12-31,2025,annual_vehicle_tax,904,Deputy Minister Nishantha Jayaweera in Parliament (Daily FT),https://www.ft.lk/top-story/Vehicle-registrations-surge-in-December-2025-to-10-year-high/26-787250,Original expectation Rs 441 bn; JB Securities puts it at ~Rs 905 bn (~18% of Rs 5049 bn total tax revenue)
+2026-01-31,2026,monthly_vehicle_tax,91,Sri Lanka Customs spokesman Chandana Punchihewa,https://hirunews.lk/goldfmnews/471085/customs-reports-steady-vehicle-demand-despite-surcharge,Total Customs Jan: Rs 235 bn
+2026-02-28,2026,monthly_vehicle_tax,75,Sri Lanka Customs spokesman Chandana Punchihewa,https://hirunews.lk/goldfmnews/471085/customs-reports-steady-vehicle-demand-despite-surcharge,Total Customs Feb: Rs 215 bn
+2026-03-31,2026,monthly_vehicle_tax,77,Sri Lanka Customs spokesman Chandana Punchihewa,https://hirunews.lk/goldfmnews/471085/customs-reports-steady-vehicle-demand-despite-surcharge,Total Customs Mar: Rs 231.9 bn
+2026-04-30,2026,monthly_vehicle_tax,84,Sri Lanka Customs spokesman Chandana Punchihewa,https://hirunews.lk/goldfmnews/471085/customs-reports-steady-vehicle-demand-despite-surcharge,Total Customs Apr: Rs 242.9 bn
+2026-05-28,2026,monthly_vehicle_tax,76,Sri Lanka Customs spokesman Chandana Punchihewa,https://hirunews.lk/goldfmnews/471085/customs-reports-steady-vehicle-demand-despite-surcharge,Partial month (to 28 May); total Customs Rs 212 bn
+2026-06-30,2026,ytd_vehicle_tax,512.547,Sri Lanka Customs to Committee on Ways and Means,https://adaderana.lk/news/cmtl75ema000q356pkmpv57gr,316000 vehicles imported in H1 2026; motor cars Rs 386.726 bn; petrol cars <1000cc Rs 137.4 bn

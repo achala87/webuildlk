@@ -1,0 +1,25 @@
+period,year,month,metric,value_usd_mn,status,source,source_url,notes
+2025-01,2025,1,monthly,29.1,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,Jan-Aug series as restated in Aug 2025 release
+2025-02,2025,2,monthly,22.3,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,Private imports reopened 1 Feb 2025
+2025-03,2025,3,monthly,54.0,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,
+2025-04,2025,4,monthly,145.6,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,
+2025-05,2025,5,monthly,125.2,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,First print was USD 118 mn
+2025-06,2025,6,monthly,169.6,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,
+2025-07,2025,7,monthly,206.0,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,First print was USD 193 mn
+2025-08,2025,8,monthly,255.7,revised,CBSL External Sector Performance (via Ada Derana),https://www.adaderana.lk/news/113104/usd-1-billion-in-vehicles-imported-in-8-months-aug-records-highest-expenditure-,Other outlets printed USD 240-249 mn
+2025-09,2025,9,monthly,286,first_print,CBSL External Sector Performance Sep 2025,https://www.ft.lk/top-story/Vehicle-imports-surge-in-September-ends-current-account-surplus-run/26-783848,
+2025-10,2025,10,monthly,261,first_print,CBSL External Sector Performance Oct 2025,https://www.ft.lk/front-page/Two-consecutive-monthly-deficits-narrow-current-account-surplus-in-Oct/44-785055,Cumulative Jan-Oct reported as USD 1465 mn
+2025-11,2025,11,monthly,281,first_print,CBSL External Sector Performance Nov 2025,https://www.ft.lk/top-story/Vehicle-imports-rebound-to-second-highest-month-in-Nov-2025-reach-1-7-b-YTD/26-786373,
+2025-12,2025,12,monthly,301,first_print,CBSL External Sector Performance Dec 2025,https://bizenglish.adaderana.lk/sri-lankas-vehicle-imports-exceeded-usd-2-billion-in-2025/,
+2025,2025,,annual_total,2047,final,CBSL External Sector Performance Dec 2025 / Annual Economic Review 2025,https://bizenglish.adaderana.lk/sri-lankas-vehicle-imports-exceeded-usd-2-billion-in-2025/,Monthly first prints sum higher than annual because earlier months were revised down
+2025,2025,,annual_personal_vehicles,1600,final,CBSL External Sector Performance Dec 2025,https://bizenglish.adaderana.lk/sri-lankas-vehicle-imports-exceeded-usd-2-billion-in-2025/,
+2026-01,2026,1,monthly,224,derived,CBSL (Feb 2026 YTD 418 minus Feb 194),https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260331_external_sector_performance_february_2026_e.pdf,
+2026-02,2026,2,monthly,194,first_print,CBSL External Sector Performance Feb 2026,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260331_external_sector_performance_february_2026_e.pdf,
+2026-03..04,2026,,two_month_total,403,derived,CBSL (Jan-May 1071 minus Jan-Feb 418 minus May 250),https://bizenglish.adaderana.lk/sri-lankas-vehicle-import-bill-surpasses-usd1-billion-in-first-five-months-of-2026/,March and April not split in sources found
+2026-05,2026,5,monthly,250,first_print,CBSL External Sector Performance May 2026,https://bizenglish.adaderana.lk/sri-lankas-vehicle-import-bill-surpasses-usd1-billion-in-first-five-months-of-2026/,Personal vehicles USD 207.8 mn; 50% customs-duty surcharge from 15 May
+2026-06,2026,6,monthly,182,first_print,CBSL External Sector Performance Jun 2026,https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20260731_external_sector_performance_june_2026_e.pdf,H1 2026 cumulative USD 1254 mn
+2026-07,2026,7,monthly,241,first_print,CBSL External Sector Performance Jul 2026 (via The Morning),https://www.themorning.lk/articles/KDEz1vBSUfoJZblFcgeG,
+2026-08,2026,8,monthly,188,derived,CBSL (Jan-Sep 1871 minus Sep 188 minus Jan-Jul 1495),https://www.cbsl.gov.lk/en/node/21117,
+2026-09,2026,9,monthly,188,first_print,CBSL External Sector Performance Sep 2026,https://www.cbsl.gov.lk/en/node/21117,Down 34.4% y-o-y
+2026-YTD-09,2026,9,ytd_cumulative,1871,first_print,CBSL External Sector Performance Sep 2026,https://www.cbsl.gov.lk/en/node/21117,Oct 2026 release not yet out at time of compilation (3 Dec 2026)
+2024,2024,,annual_total,,not_found,,,Private vehicle imports banned until 1 Feb 2025; no separate CBSL vehicle line found for 2024

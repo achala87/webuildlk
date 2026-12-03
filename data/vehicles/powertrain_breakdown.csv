@@ -1,0 +1,17 @@
+dataset,period,powertrain,metric,value,unit,source,source_url,notes
+excise_2025,2025,ICE,share_of_excise,60,pct,JB Securities (Murtaza Jafferjee) via Hiru News,https://hirunews.lk/english/479841/vehicle-taxes-generated-nearly-18-of-2025-government-revenue,Total vehicle excise ~Rs 457.86 bn
+excise_2025,2025,Hybrid,share_of_excise,35,pct,JB Securities via Hiru News,https://hirunews.lk/english/479841/vehicle-taxes-generated-nearly-18-of-2025-government-revenue,
+excise_2025,2025,EV,share_of_excise,5,pct,JB Securities via Hiru News,https://hirunews.lk/english/479841/vehicle-taxes-generated-nearly-18-of-2025-government-revenue,
+excise_2025,2025,ICE,excise_lkr_bn,274.7,LKR bn,derived (60% x 457.86),,
+excise_2025,2025,Hybrid,excise_lkr_bn,160.3,LKR bn,derived (35% x 457.86),,
+excise_2025,2025,EV,excise_lkr_bn,22.9,LKR bn,derived (5% x 457.86),,
+pv_registrations_since_reopening,2025-02 to ~2026-06,ICE,share_of_units,63,pct,JB Securities via Hiru News,https://hirunews.lk/english/479841/vehicle-taxes-generated-nearly-18-of-2025-government-revenue,Passenger vehicles; total 125067 since 1 Feb 2025
+pv_registrations_since_reopening,2025-02 to ~2026-06,Hybrid,share_of_units,27,pct,JB Securities via Hiru News,https://hirunews.lk/english/479841/vehicle-taxes-generated-nearly-18-of-2025-government-revenue,
+pv_registrations_since_reopening,2025-02 to ~2026-06,EV,share_of_units,10,pct,JB Securities via Hiru News,https://hirunews.lk/english/479841/vehicle-taxes-generated-nearly-18-of-2025-government-revenue,
+pv_registrations_since_reopening,2025-02 to ~2026-06,ICE,units,78792,units,derived (63% x 125067),,
+pv_registrations_since_reopening,2025-02 to ~2026-06,Hybrid,units,33768,units,derived (27% x 125067),,
+pv_registrations_since_reopening,2025-02 to ~2026-06,EV,units,12507,units,derived (10% x 125067),,
+pv_imports_2025,2025,EV,units,6439,units,Daily Mirror,https://www.dailymirror.lk/breaking-news/EVs-make-up-10-of-Sri-Lankas-2025-vehicle-imports-as-market-rebounds/108-330679,10% of passenger vehicle imports
+pv_imports_2025,2025,Hybrid,units,18709,units,Daily Mirror,https://www.dailymirror.lk/breaking-news/EVs-make-up-10-of-Sri-Lankas-2025-vehicle-imports-as-market-rebounds/108-330679,29% of passenger vehicle imports
+all_registrations_2025,2025,Hybrid,units,16071,units,JB Securities via Daily Mirror,https://www.dailymirror.lk/print/news/Motorcycle-registrations-dominate-as-vehicle-numbers-surge-in-2025/239-329581,All categories
+all_registrations_2025,2025,EV,units,36501,units,JB Securities via Daily Mirror,https://www.dailymirror.lk/print/news/Motorcycle-registrations-dominate-as-vehicle-numbers-surge-in-2025/239-329581,Includes e-motorcycles and e-three-wheelers; not comparable with passenger-vehicle counts
