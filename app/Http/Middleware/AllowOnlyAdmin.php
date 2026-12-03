@@ -1,18 +1,25 @@
 <?php
 
-    namespace App\Http\Middleware;
+namespace App\Http\Middleware;
 
-    use Closure;
-    use Illuminate\Support\Facades\Auth;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
 
-    class AllowOnlyAdmin
+/**
+ * Allows the request through only for admin users.
+ *
+ * Admins are users with users.is_superuser = 1 (the same column the
+ * former EasyPanel admin used).
+ */
+class AllowOnlyAdmin
+{
+    public function handle(Request $request, Closure $next): Response
     {
-        public function handle($request, Closure $next)
-        {
-            if (Auth::user()->is_admin) {
-                return $next($request);
-            }
-
-            abort(403);
+        if ($request->user()?->is_superuser) {
+            return $next($request);
         }
+
+        abort(403);
     }
+}

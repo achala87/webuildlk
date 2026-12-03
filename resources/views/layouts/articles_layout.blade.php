@@ -58,7 +58,7 @@
 
 <script type="application/ld+json">
     {
-      "@context": "http://schema.org",
+      "@@context": "http://schema.org",
       "@type": "Organization",
       "name": "BuildLK",
       "url": "https://buildlk.com/articles",

@@ -16,7 +16,12 @@ class SetLanguage
      */
     public function handle(Request $request, Closure $next)
     {
-        \App::setlocale($request->language);
+        // Only routes inside the {language} group carry a language code;
+        // other routes (e.g. /admin) keep the default app locale.
+        if ($language = $request->route('language')) {
+            \App::setLocale($language);
+        }
+
         return $next($request);
     }
 }

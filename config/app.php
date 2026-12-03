@@ -174,9 +174,6 @@ return [
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
-        
-        //data table provider
-        Yajra\Datatables\DatatablesServiceProvider::class,
 
         //auditing
         OwenIt\Auditing\AuditingServiceProvider::class,
@@ -233,8 +230,6 @@ return [
         'Validator' => Illuminate\Support\Facades\Validator::class,
         'View' => Illuminate\Support\Facades\View::class,
         'Image' => Intervention\Image\Facades\Image::class,
-        //data tables
-        'Datatables' => Yajra\Datatables\Facades\Datatables::class,
         
 
     ],

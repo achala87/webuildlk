@@ -22,6 +22,13 @@ use App\Http\Controllers\ArticleController;
 
 Route::redirect('/', 'en/home');
 
+// Admin routes must be registered before the {language} group below,
+// otherwise "/admin" and "/audits" are captured as a language code.
+require __DIR__.'/admin.php';
+
+//audit records admin dashboard (admins only)
+Route::get('audits', [AuditController::class, 'index'])->middleware(['auth', 'admin'])->name('audits');
+
 Route::get('/logintoplatform', function () {
     return redirect('/');
 });
@@ -92,8 +99,5 @@ Route::group(['prefix' => '{language}'], function(){
 
 //coming soon
 Route::get('coming-soon', [SystemMessagesController::class, 'index'])->name('coming-soon');
-
-//audit records admin dashboard
-Route::get('audits', [AuditController::class, 'index']);
 
 require __DIR__.'/auth.php';

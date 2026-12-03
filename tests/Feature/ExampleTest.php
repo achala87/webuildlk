@@ -12,9 +12,14 @@ class ExampleTest extends TestCase
      *
      * @return void
      */
-    public function testBasicTest()
+    public function test_root_redirects_to_english_home()
     {
-        $response = $this->get('/');
+        $this->get('/')->assertRedirect('en/home');
+    }
+
+    public function test_home_page_renders()
+    {
+        $response = $this->get('/en/home');
 
         $response->assertStatus(200);
     }
