@@ -13,3 +13,7 @@ Homestead.yaml
 npm-debug.log
 yarn-error.log
 /.phpunit.cache
+
+*.sql
+*.sqlite
+*.tar.gz
