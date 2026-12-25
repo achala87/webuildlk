@@ -16,6 +16,7 @@
         <x-auth-validation-errors class="mb-4" :errors="$errors" />
         <p>
             <a href="{{ route('register', app()->getLocale()) }}">Register</a> to rate organizations, make pledges and much more.</p>
+        @include('partials.social-login')
         <form method="POST" action="{{ route('login', app()->getLocale()) }}">
             @csrf
 

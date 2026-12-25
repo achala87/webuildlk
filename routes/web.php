@@ -8,6 +8,7 @@ use App\Http\Controllers\EconomyController;
 use App\Http\Controllers\EnvironmentController;
 use App\Http\Controllers\AuditController;
 use App\Http\Controllers\ArticleController;
+use App\Http\Controllers\Auth\SocialLoginController;
 
 /*
 |--------------------------------------------------------------------------
@@ -33,7 +34,14 @@ Route::get('/logintoplatform', function () {
     return redirect('/');
 });
 
-Route::post('upload_article_image', [ArticleController::class, 'upload_article_image'])->name('upload-image');
+Route::post('upload_article_image', [ArticleController::class, 'upload_article_image'])->middleware(['auth', 'admin'])->name('upload-image');
+
+// Google and Apple sign-in for the public
+Route::middleware(['guest', 'throttle:30,1'])->prefix('auth/{provider}')->where(['provider' => 'google|apple'])->group(function () {
+    Route::get('/', [SocialLoginController::class, 'redirect'])->name('social.redirect');
+    Route::get('callback', [SocialLoginController::class, 'callback'])->name('social.callback');
+});
+Route::post('auth/apple/callback', [SocialLoginController::class, 'appleReturn'])->middleware('throttle:30,1');
 
 
 

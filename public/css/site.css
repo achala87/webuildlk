@@ -197,6 +197,13 @@ label { font-weight: 500; margin: 0 0 .35rem; }
 .auth .check input { width: 1.2rem; height: 1.2rem; margin-right: .5rem; vertical-align: -.15rem; accent-color: var(--blue); }
 .auth .check span { font-weight: 400; }
 .auth .actions { flex-direction: row-reverse; justify-content: space-between; }
+.social { display: grid; gap: .75rem; margin: 1.5rem 0; }
+.social a { display: flex; align-items: center; justify-content: center; gap: .75rem; min-height: 3rem; border: 1px solid #747775; color: #1f1f1f; background: #fff; font-weight: 600; text-decoration: none; }
+.social a:hover { background: var(--wash); }
+.social a.social-apple { background: #000; border-color: #000; color: #fff; }
+.social a.social-apple:hover { background: #2b2b2b; }
+.social img { width: 20px; height: 20px; object-fit: contain; }
+.social p { text-align: center; color: var(--grey); margin: .5rem 0 0; }
 #rate_org > label, #rate_org .col-md-6 > label { display: block; margin-top: 1.4rem; }
 #rate_org .row { margin-bottom: .75rem; }
 #rate_org input[type=range] { width: 60%; accent-color: var(--blue); vertical-align: middle; }

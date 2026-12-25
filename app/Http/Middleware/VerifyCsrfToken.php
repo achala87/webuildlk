@@ -12,6 +12,6 @@ class VerifyCsrfToken extends Middleware
      * @var array
      */
     protected $except = [
-        //
+        'auth/apple/callback', // posted by Apple; the state and nonce are checked instead
     ];
 }

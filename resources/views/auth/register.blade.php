@@ -6,6 +6,7 @@
         <!-- Validation Errors -->
         <x-auth-validation-errors class="mb-4" :errors="$errors" />
 
+        @include('partials.social-login')
         <form method="POST" action="{{ route('register', app()->getLocale()) }}">
             @csrf
 

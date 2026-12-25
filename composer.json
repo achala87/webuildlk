@@ -12,8 +12,10 @@
         "guzzlehttp/guzzle": "^7.9",
         "intervention/image": "^2.7",
         "laravel/framework": "^13.0",
+        "laravel/socialite": "^5.33",
         "laravel/tinker": "^3.0",
         "owen-it/laravel-auditing": "^14.0",
+        "socialiteproviders/apple": "^6.2",
         "spatie/laravel-robots-middleware": "^1.4"
     },
     "require-dev": {

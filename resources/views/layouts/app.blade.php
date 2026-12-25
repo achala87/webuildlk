@@ -37,7 +37,7 @@
 
     <main id="content">
         @if (session('success'))
-            <div class="wrap"><div class="alert alert-success" role="status">{!! session('success') !!}</div></div>
+            <div class="wrap"><div class="alert alert-success" role="status">{{ session('success') }}</div></div>
         @endif
         {{ $slot ?? '' }}
     </main>
