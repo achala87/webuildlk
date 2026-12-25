@@ -72,6 +72,7 @@
                             ['route' => 'admin.home', 'match' => 'admin.home', 'icon' => 'home', 'label' => 'Home'],
                             ['route' => 'admin.articles.index', 'match' => 'admin.articles.*', 'icon' => 'file-text', 'label' => 'Articles'],
                             ['route' => 'admin.organization-reviews.index', 'match' => 'admin.organization-reviews.*', 'icon' => 'star', 'label' => 'Organization reviews'],
+                            ['route' => 'admin.users.index', 'match' => 'admin.users.*', 'icon' => 'users', 'label' => 'Users'],
                             ['route' => 'audits', 'match' => 'audits', 'icon' => 'list', 'label' => 'Audit log'],
                         ];
                     @endphp

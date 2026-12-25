@@ -197,6 +197,8 @@ label { font-weight: 500; margin: 0 0 .35rem; }
 .auth .check input { width: 1.2rem; height: 1.2rem; margin-right: .5rem; vertical-align: -.15rem; accent-color: var(--blue); }
 .auth .check span { font-weight: 400; }
 .auth .actions { flex-direction: row-reverse; justify-content: space-between; }
+/* Trap for sign-up bots; people never see it */
+.auth form > .leave-empty { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .social { display: grid; gap: .75rem; margin: 1.5rem 0; }
 .social a { display: flex; align-items: center; justify-content: center; gap: .75rem; min-height: 3rem; border: 1px solid #747775; color: #1f1f1f; background: #fff; font-weight: 600; text-decoration: none; }
 .social a:hover { background: var(--wash); }

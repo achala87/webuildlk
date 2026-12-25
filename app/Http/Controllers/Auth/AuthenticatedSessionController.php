@@ -18,7 +18,10 @@ class AuthenticatedSessionController extends Controller
      */
     public function create()
     {
-        Redirect::setIntendedUrl(url()->previous());
+        // Return people to the page they came from, but never back to a sign-in page
+        if (! preg_match('#/(login|register|forgot-password|reset-password)([/?]|$)#', url()->previous())) {
+            Redirect::setIntendedUrl(url()->previous());
+        }
         return view('auth.login');
     }
 

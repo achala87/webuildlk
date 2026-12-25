@@ -170,4 +170,19 @@ class AdminPanelTest extends TestCase
         $this->actingAs($admin)->delete("/admin/organization-reviews/{$review->id}")->assertRedirect('/admin/organization-reviews');
         $this->assertDatabaseMissing('organization_reviews', ['id' => $review->id]);
     }
+
+    public function test_users_page_lists_accounts_for_admins_only()
+    {
+        $admin = $this->admin();
+        $member = User::factory()->create(['name' => 'Nimali Silva', 'email' => 'nimali@example.com']);
+        User::factory()->create(['name' => 'Quiet Person']);
+        DB::table('user_pledges')->insert(['user_id' => $member->id, 'pledge_id' => 'p1']);
+
+        $this->get('/admin/users')->assertRedirect();
+        $this->actingAs($member)->get('/admin/users')->assertForbidden();
+        $this->actingAs($admin)->get('/admin/users?sort=pledges')->assertOk()->assertSee('Nimali Silva')->assertSee('Quiet Person');
+        $this->actingAs($admin)->get('/admin/users?show=active')->assertSee('Nimali Silva')->assertDontSee('Quiet Person');
+        $this->actingAs($admin)->get('/admin/users?search=nimali@')->assertSee('Nimali Silva')->assertDontSee('Quiet Person');
+        $this->actingAs($admin)->get('/admin/users?show=google')->assertDontSee('Nimali Silva');
+    }
 }

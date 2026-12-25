@@ -27,7 +27,7 @@ use Illuminate\Support\Facades\Route;
         ->name('register');
 
         Route::post('/register', [RegisteredUserController::class, 'store'])
-        ->middleware('guest');
+        ->middleware(['guest', 'throttle:20,60', \App\Http\Middleware\BlockSignupBots::class]);
    
 
 Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])

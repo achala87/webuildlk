@@ -7,8 +7,14 @@
         <x-auth-validation-errors class="mb-4" :errors="$errors" />
 
         @include('partials.social-login')
-        <form method="POST" action="{{ route('register', app()->getLocale()) }}">
+        <form method="POST" action="{{ route('register', app()->getLocale()) }}" id="register-form" data-check="{{ \App\Http\Middleware\BlockSignupBots::stamp() }}">
             @csrf
+            <div class="leave-empty" aria-hidden="true">
+                <label for="website">Leave this field empty</label>
+                <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" name="form_check">
+            <noscript><p class="alert alert-danger">Please turn on JavaScript to register.</p></noscript>
 
             <!-- Name -->
             <div>
@@ -68,5 +74,12 @@
             </div>
         </form>
         <p class="note">By continuing, you agree to our <a href="{{ route('terms', app()->getLocale()) }}">terms of service</a> and confirm you have read our <a href="{{ route('privacy', app()->getLocale()) }}">privacy policy</a>.</p>
+        @push('scripts')
+        <script>
+          document.getElementById('register-form').addEventListener('submit', function () {
+            this.elements.form_check.value = this.dataset.check;
+          });
+        </script>
+        @endpush
     </x-auth-card>
 </x-guest-layout>

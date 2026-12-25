@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\ArticleController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\OrganizationReviewController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -26,4 +27,6 @@ Route::prefix('admin')
         Route::resource('organization-reviews', OrganizationReviewController::class)
             ->only(['index', 'edit', 'update', 'destroy'])
             ->parameters(['organization-reviews' => 'review']);
+
+        Route::get('users', [UserController::class, 'index'])->name('users.index');
     });

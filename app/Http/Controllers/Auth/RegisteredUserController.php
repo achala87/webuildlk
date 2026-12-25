@@ -20,7 +20,10 @@ class RegisteredUserController extends Controller
      */
     public function create()
     {
-        Redirect::setIntendedUrl(url()->previous());
+        // Return people to the page they came from, but never back to a sign-in page
+        if (! preg_match('#/(login|register|forgot-password|reset-password)([/?]|$)#', url()->previous())) {
+            Redirect::setIntendedUrl(url()->previous());
+        }
         return view('auth.register');
     }
 
@@ -35,9 +38,15 @@ class RegisteredUserController extends Controller
     public function store(Request $request)
     {  //dd($request);
         $request->validate([
-            'name' => 'required|string|max:255',
+            'name' => ['required', 'string', 'max:80', 'not_regex:~https?:|www\.|[<>]~i'],
             'email' => 'required|string|email|max:255|unique:users',
-            'password' => 'required|string|confirmed|min:8'
+            'password' => 'required|string|confirmed|min:8',
+            'contact_no' => ['nullable', 'string', 'regex:~^\+?[0-9 ().-]{7,20}$~'],
+            'address' => ['nullable', 'string', 'max:255', 'not_regex:~https?:|www\.|[<>]~i'],
+        ], [
+            'name.not_regex' => "Please enter your name without links or symbols like < and >.",
+            'contact_no.regex' => 'Please enter a phone number using digits, for example 0771234567.',
+            'address.not_regex' => 'Please enter an address without links.',
         ]);
 
         Auth::login($user = User::create([
@@ -50,6 +59,6 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
         
-        return redirect()->intended(RouteServiceProvider::HOME)->with('success','welcome '. $user->name . ' you are registered');;
+        return redirect()->intended(RouteServiceProvider::HOME)->with('success','Welcome, '.$user->name.'. You are registered.');
     }
 }
