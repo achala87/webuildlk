@@ -67,5 +67,6 @@
                 </x-button>
             </div>
         </form>
+        <p class="note">By continuing, you agree to our <a href="{{ route('terms', app()->getLocale()) }}">terms of service</a> and confirm you have read our <a href="{{ route('privacy', app()->getLocale()) }}">privacy policy</a>.</p>
     </x-auth-card>
 </x-guest-layout>

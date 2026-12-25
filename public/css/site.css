@@ -221,6 +221,19 @@ label { font-weight: 500; margin: 0 0 .35rem; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .site-foot a { color: #fff; }
 
+.site-foot .linkish { color: #fff; font: inherit; }
+
+/* Cookie notice and legal pages */
+.cookies { position: sticky; bottom: 0; z-index: 10; background: #fff; border-top: 6px solid var(--blue); padding: 1.1rem 0; }
+.cookies[hidden] { display: none; }
+.cookies .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; }
+.cookies p { margin: 0; max-width: 64ch; }
+.cookies .wrap > div { display: flex; gap: .75rem; flex-shrink: 0; }
+.legal li { margin-bottom: .6rem; }
+.legal h2 { scroll-margin-top: 1rem; }
+.legal table { border-collapse: collapse; margin-bottom: 1.25rem; }
+.legal th, .legal td { text-align: left; vertical-align: top; padding: .7rem 1.25rem .7rem 0; border-bottom: 1px solid var(--line); }
+
 @media (max-width: 1080px) {
   .nav-toggle { display: block; }
   .site-head .wrap { flex-wrap: wrap; }
@@ -233,6 +246,9 @@ label { font-weight: 500; margin: 0 0 .35rem; }
   .menu > div { right: auto; left: 0; }
 }
 @media (max-width: 720px) {
+  .cookies .wrap { display: block; }
+  .cookies .wrap > div { margin-top: .9rem; }
+  .cookies .btn-main { padding: .75rem 1.1rem; }
   .landuse, .split, .rooms, .articles, .articles.with-lead article:first-child { grid-template-columns: minmax(0, 1fr); }
   .split h2 { max-width: none; }
   .split ol { padding-left: 1.8rem; }

@@ -114,7 +114,7 @@
         <label for="msg_to_org">Message to organization </label>
         <input type="text" placeholder="" id="msg_to_org" name="msg_to_org" class="extrafields">
         <br>
-        <label for="send_user_information_to_authorities">Send this rating to the organization with all information I have shared here. <a id="ratingterms" onclick="showmodal();" href="#">(Subject to terms and conditions)</a></label>
+        <label for="send_user_information_to_authorities">Send this rating to the organization with all information I have shared here. <a id="ratingterms" href="{{ route('terms', app()->getLocale()) }}" target="_blank">(Subject to terms of service)</a></label>
         <input type="checkbox" id="send_user_information_to_authorities" name="send_user_information_to_authorities" value="1">
         <br>
         <label for="correct_information">I confirm the above information is true and correct to the best of my knowledge</label>

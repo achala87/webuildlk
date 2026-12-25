@@ -24,7 +24,7 @@ class PublicPagesTest extends TestCase
     public function test_static_pages_render_in_both_languages()
     {
         foreach (['home', 'centralized-cities-environment', 'value-added-economy', 'anti-corruption', 'about-us',
-            'national-timeline-srilanka', 'national-dashboard-srilanka', 'articles', 'list-organizations', 'login', 'register', 'forgot-password'] as $page) {
+            'national-timeline-srilanka', 'national-dashboard-srilanka', 'articles', 'list-organizations', 'login', 'register', 'forgot-password', 'privacy-policy', 'terms-of-service'] as $page) {
             foreach (['en', 'si'] as $language) {
                 $this->get("/$language/$page")->assertOk();
             }
@@ -91,5 +91,11 @@ class PublicPagesTest extends TestCase
         $this->postJson('/en/upload-evidence', $file('a.php', 'application/x-php'))->assertUnprocessable();
         $path = $this->postJson('/en/upload-evidence', $file('a.pdf', 'application/pdf'))->assertOk()->json('0.path');
         \Illuminate\Support\Facades\Storage::disk('public')->assertExists(substr($path, strlen('storage/')));
+    }
+
+    public function test_analytics_waits_for_consent_and_policies_are_linked()
+    {
+        $page = $this->get('/en/home')->assertSee('/en/privacy-policy')->assertSee('/en/terms-of-service')->assertSee('Accept analytics');
+        $this->assertStringNotContainsString('<script async src="https://www.googletagmanager', $page->getContent());
     }
 }

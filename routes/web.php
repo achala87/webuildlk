@@ -94,6 +94,9 @@ Route::group(['prefix' => '{language}', 'where' => ['language' => 'en|si']], fun
     Route::get('about-us', function () { return view('about-us'); })->name('about-us');
 
      //national dashboard
+    Route::view('privacy-policy', 'privacy')->name('privacy');
+    Route::view('terms-of-service', 'terms')->name('terms');
+
      Route::get('national-dashboard-srilanka', function () { return view('dashboard'); })->name('national-dashboard-srilanka');
 
      //timeline

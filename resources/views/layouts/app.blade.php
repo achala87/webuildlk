@@ -20,16 +20,9 @@
     <meta name="twitter:card" content="summary">
 
     <link rel="preload" href="/fonts/yaldevi-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/vendor/bootstrap-4.3.1.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-NCEW4KDEWZ"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-NCEW4KDEWZ');
-    </script>
 </head>
 <body>
     <a class="skip" href="#content">Skip to content</a>
@@ -49,12 +42,16 @@
                 <a href="{{ route('anti-corruption', app()->getLocale()) }}">Make a pledge</a>
                 <a href="{{ route('list-organizations', app()->getLocale()) }}">Rate an organization</a>
                 <a href="{{ route('about-us', app()->getLocale()) }}">About us</a>
+                <a href="{{ route('privacy', app()->getLocale()) }}">Privacy policy</a>
+                <a href="{{ route('terms', app()->getLocale()) }}">Terms of service</a>
+                <button type="button" class="linkish" data-cookie-settings>Cookie settings</button>
             </nav>
         </div>
     </footer>
+    @include('partials.cookie-notice')
 
-    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.3/dist/jquery.validate.min.js"></script>
+    <script src="/vendor/jquery-3.5.1.min.js"></script>
+    <script src="/vendor/jquery.validate-1.19.3.min.js"></script>
     <script>
       (function () {
         var b = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
