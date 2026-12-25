@@ -30,6 +30,7 @@ class PublicPagesTest extends TestCase
             }
         }
         $this->get('/coming-soon')->assertOk();
+        $this->get('/not-a-page')->assertNotFound();
     }
 
     public function test_organizations_are_listed()

@@ -18,10 +18,6 @@
         ['img' => 'jayantha.jpeg', 'name' => 'Jayantha Sirisena', 'role' => 'Software Engineer, father and humanitarian', 'mail' => 'jayanthakgjls@gmail.com', 'bio' => [
             'Jayantha is a self-made technology professional with a BSc from CSE, University of Moratuwa. He is a regular reforester with Reforest Sri Lanka and supports other humanitarian causes such as public healthcare and social support schemes.',
         ]],
-        ['img' => 'nalika.png', 'name' => 'Nalika Ulapane', 'role' => 'Research scientist - BSc.Engineering, PhD', 'mail' => 'nalika.ulapane@gmail.com', 'bio' => [
-            'Nalika is a researcher from Australia. He received a B.Sc. degree in electrical and electronic engineering from the University of Peradeniya, Sri Lanka, in 2011, and a Ph.D. degree in electrical and electronics engineering from the University of Technology Sydney (UTS), Australia, in 2016.',
-            'He has then gone on to serve research fellowships at UTS and the University of Melbourne. His research work has revolved around mathematical modeling, machine learning, sensor technologies, and infrastructure robotics.',
-        ]],
     ])->shuffle();
 @endphp
 <x-app-layout>

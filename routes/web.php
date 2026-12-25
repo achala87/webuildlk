@@ -37,7 +37,7 @@ Route::post('upload_article_image', [ArticleController::class, 'upload_article_i
 
 
 
-Route::group(['prefix' => '{language}'], function(){
+Route::group(['prefix' => '{language}', 'where' => ['language' => 'en|si']], function(){
 
     Route::get('home', function () {
         return view('welcome');
