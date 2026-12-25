@@ -70,8 +70,8 @@ Route::group(['prefix' => '{language}'], function(){
     
     Route::get('delete-organization/{id?}', [OrganizationsController::class, 'delete']);
 
-    Route::post('upload-evidence', [OrganizationsController::class, 'store_evidence']);
-    Route::post('add_org_rating', [OrganizationsController::class, 'store_organization_rating'])->name('add_org_rating');
+    Route::post('upload-evidence', [OrganizationsController::class, 'store_evidence'])->middleware('auth');
+    Route::post('add_org_rating', [OrganizationsController::class, 'store_organization_rating'])->name('add_org_rating')->middleware('auth');
     Route::get('view-organization-rating/{id?}', [OrganizationsController::class, 'view_rating']);
 
     //anti-corruption
@@ -87,7 +87,7 @@ Route::group(['prefix' => '{language}'], function(){
     Route::get('about-us', function () { return view('about-us'); })->name('about-us');
 
      //national dashboard
-     Route::get('national-dashboard-srilanka', function () { return view('sl_dashboard'); })->name('national-dashboard-srilanka');
+     Route::get('national-dashboard-srilanka', function () { return view('dashboard'); })->name('national-dashboard-srilanka');
 
      //timeline
      Route::get('national-timeline-srilanka', function () { return view('sl_timeline'); })->name('national-timeline-srilanka');

@@ -16,34 +16,9 @@ class OrganizationsController extends Controller
 
     public function index() 
     {    
-        if(request()->ajax()) {
-            return datatables()->of(Organizations::select([
-                'id', 'title' , 'district', 'created_at', 'address', 'avg_rating', 'description'
-            ]))
-            ->addIndexColumn()
-            ->addColumn('action', function($data){
-                   
-                   $dataid = Crypt::encryptString($data->id);
-                   $viewUrl = url(app()->getLocale().'/view-organization-rating-review/'.urlencode(htmlspecialchars($data->title)) ); 
-                   $editUrl = url(app()->getLocale().'/edit-organization/'.$dataid ); 
-                   $rateUrl = url(app()->getLocale().'/rate-organization/'.$dataid);
-                   
-                   $btn = ' <a style="display:block; width:50px; float:left;" class="ml-4" href="'.$rateUrl.'"data-id="'.$data->id.'" data-original-title="Rate" class="rateOrganization"><i class="fas fa-star-half-alt"></i>
-                   <br>Rate</a>';
+        $organizations = Organizations::orderBy('title')->get(['id', 'title', 'district']);
 
-                   $btn = $btn.'<a class="ml-4" style="display:block; width:50px; float:left;" href="'.$viewUrl.'"data-original-title="Edit" class="edit"><i class="far fa-eye"></i>
-                                                <br>View</a>';
-
-                   $btn = $btn.'<a class="ml-4" style="display:block; width:50px; float:left;" href="'.$editUrl.'"data-original-title="View" class="view"><i class="far fa-edit"></i>
-                                                <br>Edit</a>';
-
-
-                    return $btn;
-            })
-            ->rawColumns(['action'])
-            ->make(true);
-        }
-        return view('list-organizations');
+        return view('list-organizations', compact('organizations'));
     }
     
     /* Display Organization add form */
@@ -150,33 +125,24 @@ class OrganizationsController extends Controller
 
     public function store_evidence(Request $request)
     {
-         
-        $validateImageData = $request->validate([
-        'evidence' => 'required',
-            'images.*' => 'mimes:jpg,png,jpeg,gif,svg',
-            'document.*' => 'required|file|mimes:ppt,pptx,doc,docx,pdf,xls,xlsx|max:204800',
+        $request->validate([
+            'evidence' => 'required|array|max:10',
+            'evidence.*' => 'file|mimes:jpg,jpeg,png,gif,webp,pdf,doc,docx,xls,xlsx,ppt,pptx|max:10240',
         ]);
-        if($request->hasfile('evidence'))
-         {
-            foreach($request->file('evidence') as $key => $file)
-            {
-                $path = $file->store('/user_uploads');
-                $name = $file->getClientOriginalName();
-                $insert[$key]['title'] = $name;
-                $insert[$key]['path'] = $path;
 
-                if(!move_uploaded_file($file,$path)){
-                    echo json_encode('0'); die();
-                 }
-            }
-         }
-         echo json_encode($insert);
-         die;
-        //return redirect('rate-organization/1')->with('status', 'All files have been uploaded successfully');
+        // Stored with the other uploads so files survive a redeploy
+        $saved = [];
+        foreach ($request->file('evidence') as $file) {
+            $saved[] = [
+                'title' => $file->getClientOriginalName(),
+                'path' => 'storage/'.$file->store('user_uploads', 'public'),
+            ];
+        }
+
+        return response()->json($saved);
     }
 
 
-    
      /* insert organization_review into mysql database*/
 
      public function store_organization_rating(Request $request)

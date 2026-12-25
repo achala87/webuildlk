@@ -1,18 +1,7 @@
 @section('title', 'Dashboard')
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
-
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 bg-white border-b border-gray-200">
-                    Coming soon!!! See analysis of how the nation is doing today and how you can help.
-                </div>
-            </div>
-        </div>
-    </div>
+    <header class="page-head"><div class="wrap">
+        <h1>{{ __('Dashboard') }}</h1>
+        <p class="lead">Coming soon. See analysis of how the nation is doing today and how you can help.</p>
+    </div></header>
 </x-app-layout>

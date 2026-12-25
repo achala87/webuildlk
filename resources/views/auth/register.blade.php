@@ -1,14 +1,8 @@
-<style>
-.regrow{
-    font-size:0.8rem; margin-bottom:1em;
-}
-</style>
+@section('title', 'Register')
 <x-guest-layout>
     <x-auth-card>
-        <x-slot name="logo">
-        <a href="{{ route('home', app()->getLocale()) }}" title="Home Page"> <img src="/webuildlk-logo.png" width="70px;" height="70px"> </a>
-        </x-slot>
-        <div class="mt-4 regrow"><p style="text-align:center;">Non-validated accounts will be frozen, please enter authentic details</p></div>
+        <h1>Register</h1>
+        <p>Non-validated accounts will be frozen, please enter authentic details</p>
         <!-- Validation Errors -->
         <x-auth-validation-errors class="mb-4" :errors="$errors" />
 
@@ -19,55 +13,55 @@
             <div>
                 <x-label for="name" :value="__('Name')" />
 
-                <x-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus />
+                <x-input id="name"  type="text" name="name" :value="old('name')" required autofocus />
             </div>
 
             <!-- Email Address -->
-            <div class="mt-4">
+            <div>
                 <x-label for="email" :value="__('Email')" />
 
-                <x-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required />
+                <x-input id="email"  type="email" name="email" :value="old('email')" required />
             </div>
 
              <!-- Contact No -->
-             <div class="mt-4">
+             <div>
                 <x-label for="contact_no" :value="__('Contact Number - Optional')" />
 
-                <x-input id="contact_no" class="block mt-1 w-full" type="text" name="contact_no" :value="old('contact_no')" />
+                <x-input id="contact_no"  type="text" name="contact_no" :value="old('contact_no')" />
             </div>
 
             <!-- Address -->
-            <div class="mt-4">
+            <div>
                 <x-label for="address" :value="__('Address - Optional')" />
 
-                <x-input id="address" class="block mt-1 w-full" placeholder="house no, road, suburb, city, post-code, district" type="text" name="address" :value="old('address')" />
+                <x-input id="address"  placeholder="house no, road, suburb, city, post-code, district" type="text" name="address" :value="old('address')" />
             </div>
 
             <!-- Password -->
-            <div class="mt-4">
+            <div>
                 <x-label for="password" :value="__('Password')" />
 
-                <x-input id="password" class="block mt-1 w-full"
+                <x-input id="password" 
                                 type="password"
                                 name="password"
                                 required autocomplete="new-password" />
             </div>
 
             <!-- Confirm Password -->
-            <div class="mt-4">
+            <div>
                 <x-label for="password_confirmation" :value="__('Confirm Password')" />
 
-                <x-input id="password_confirmation" class="block mt-1 w-full"
+                <x-input id="password_confirmation" 
                                 type="password"
                                 name="password_confirmation" required />
             </div>
 
-            <div class="flex items-center justify-end mt-4">
-                <a class="underline text-sm text-gray-600 hover:text-gray-900" href="{{ route('login', app()->getLocale()) }}">
+            <div class="actions">
+                <a href="{{ route('login', app()->getLocale()) }}">
                     {{ __('Already registered?') }}
                 </a>
 
-                <x-button class="ml-4">
+                <x-button>
                     {{ __('Register') }}
                 </x-button>
             </div>

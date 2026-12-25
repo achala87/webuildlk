@@ -25,6 +25,6 @@ class ArticleLayout extends Component
      */
     public function render()
     {
-        return view('layouts.articles_layout' );
+        return view('layouts.app');
     }
 }

@@ -10,8 +10,9 @@ class ArticleController extends Controller
 {
     public function index() 
     {   
-       $data['articles'] = Article::latest()->get();
-       
+       $data['articles'] = Article::with('user')->latest()->get();
+       $data['categories'] = $this->categories();
+
        return view('view-articles', $data );
 
     }
@@ -20,7 +21,10 @@ class ArticleController extends Controller
     { 
         $slug = urldecode(request()->segment(3));
         $data['article'] = Article::where('slug', $slug)->first();
-        $data['categories'] = json_decode($data['article']->category);
+        abort_unless((bool) $data['article'], 404);
+        $data['categories'] = json_decode((string) $data['article']->category) ?: [];
+        $data['previous'] = Article::where('created_at', '<', $data['article']->created_at)->latest()->first();
+        $data['next'] = Article::where('created_at', '>', $data['article']->created_at)->oldest()->first();
         return view('read-article', $data);
     }
 
@@ -33,28 +37,32 @@ class ArticleController extends Controller
         exit;
     }
 
-    public function article_search($searchparam = 0, Request $request)
-    {   
-        $filtertype = 'dropdown';
-        if($searchparam == 0){ 
-            $filtertype = 'content';
+    public function article_search(Request $request)
+    {
+        // Read from the route by name: the first route parameter is {language}
+        $category = $request->route('search');
+        $articles = Article::with('user')->latest();
+
+        if (filled($category)) {
+            $articles->whereJsonContains('category', $category);
+        } else {
+            $term = '%'.$request->input('search_term').'%';
+            $articles->where(fn ($q) => $q->where('title', 'like', $term)->orWhere('acontent', 'like', $term));
         }
 
-        //search from content search input field
-        if($filtertype == 'content'){ 
-            $data['articles'] = Article::where('acontent', 'like', '%'. $request->input('search_term') . '%' )->orderBy('created_at', 'desc')->get();
-        }
-        
-        //search from drop down category
-        if($filtertype == 'dropdown'){
-            $data['articles'] = Article::whereJsonContains('category', $searchparam)->orderBy('created_at', 'desc')->get();
-        }
-        
-        if(!$data['articles']){
-            return redirect()->route('articles', app()->getLocale());
-         }
+        return view('view-articles', [
+            'articles' => $articles->get(),
+            'categories' => $this->categories(),
+        ]);
+    }
 
-         return view('view-articles', $data );
+    /* Categories in use, for the filter on the articles page */
+    private function categories()
+    {
+        return Article::pluck('category')
+            ->flatMap(fn ($c) => json_decode((string) $c) ?: [])
+            ->filter(fn ($c) => filled($c) && $c !== 'featured')
+            ->unique()->sort()->values();
     }
     
 }

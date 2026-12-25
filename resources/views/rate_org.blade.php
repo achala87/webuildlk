@@ -1,86 +1,19 @@
-<style>
-#rate_org {
-  background-color: #ffffff;
-  margin: 100px auto;
-  padding-top: 40px;
-  padding-bottom: 40px;
-  width: 80%;
-  min-width: 300px;
-}
-
-
-input {
-  padding: 5px;
-  width: 100%;
-  font-size: 0.9rem;
-  border: 1px solid #aaaaaa;
-}
-
-form .error {
-  color: #ff0000;
-}
-
-/* END WIZARD SLIDER */
-
-/*RATING SLIDER */
-
-/* previews of uploads */
-.preview_row {
-  display: flex;
-}
-
-.preview_column {
-  flex: 33.33%;
-  padding: 5px;
-}
-
-.rating{
-  width:60%;
-  margin-left: 10px;
-  margin-right: 10px;
-  height: 15px;
-  border-radius: 5px;
-  background: #d3d3d3;
-  outline: none;
-  opacity: 0.7;
-  -webkit-transition: .2s;
-  transition: opacity .2s
-}
-
-#rate_org label{ font-size:0.9rem; padding-top:8px;}
-#rate_org input{  font-size:0.9rem; margin-top:2px; padding-top:2px;}
-#rate_org span{  font-size:0.8rem; margin-top:2px; padding-top:2px;}
-</style>
-
 @section('title', 'Rate organization')
 <x-app-layout>
-   <x-slot name="header">
-       <div class="row"> 
-       <div class="col-md-6 ml-4">Rate organization</div> 
-     
-   </x-slot>
-
-  <div class="sitecontent"> 
-  <div class="row"> 
-  <div class="col-md-12" style="margin:0px auto; width: 100%; margin-top:1rem; text-align:center;">
-  <div class="bg-white overflow-hidden shadow-sm p-6 bg-white border-b border-gray-200">
-    
-    <div class="title">
-      <h1 class="h1class">You are rating {{ $organization->title }}</h1>
-    </div>
+   <header class="page-head"><div class="wrap"><h1>You are rating {{ $organization->title }}</h1></div></header>
+  <div class="wrap narrow">
 
       @if (session('failrating'))
       <div class="alert alert-danger">
       {{ session('failrating') }}
       </div>
       @endif
-        <p style="text-align:center; margin-top:1rem; font-size:0.8rem;">This process would take <span style="color:#678736; font-weight:bold;"> ~3 minitues </span>. Feedback of people, processes, services and products helps organizations improve quality. 
+        <p>This process would take <strong>~3 minutes</strong>. Feedback of people, processes, services and products helps organizations improve quality. 
         <!-- Button trigger modal for information popup -->
-        <button type="button" onclick="showmodal();" class="glyphicon" id="myBtn">
-        <b>How this works: &#9432; </b> 
+        <button type="button" onclick="showmodal();" class="linkish" id="myBtn">How this works 
         </button></p>
         
-        <form action="{{ route('add_org_rating', app()->getLocale() ) }}" method="post" style="margin: -50px auto;" id="rate_org" name="rate_org" enctype="multipart/form-data">
+        <form action="{{ route('add_org_rating', app()->getLocale() ) }}" method="post" id="rate_org" name="rate_org" enctype="multipart/form-data">
                     @csrf
         <label for="description">Describe why you are rating this organization *</label>
         <input type="text" placeholder="" id="description" name="description">
@@ -95,7 +28,7 @@ form .error {
         To:<input type="date" class="extrafields" onchange="date_diff_days()" id="to" name="to" placeholder="to">
         </div></div>   
 
-        <label for="officers">Department, Designation/ Names of officers involed* </label>
+        <label for="officers">Department, Designation/ Names of officers involved* </label>
         <input type="text" id="officers" name="officers" placeholder="i.e. [Services unit, Admin officer: Ruwan Danapala]">
 
         <div class="row">
@@ -104,7 +37,7 @@ form .error {
         <input type="text" id="service_requested" name="service_requested" placeholder="">
         </div>
         <div class="col-md-6">
-        <label for="service_recieved">Services you recived from this organization*</label>
+        <label for="service_recieved">Services you received from this organization*</label>
         <input type="text" id="service_recieved" name="service_recieved" placeholder="">
         </div></div>
 
@@ -159,7 +92,7 @@ form .error {
         <input type="text" placeholder="" id="no_days" name="no_days" class="extrafields">
         </div>
         <div class="col-md-6">
-        <label for="reference_no">Reference numbers of your file/ recipt if any</label>
+        <label for="reference_no">Reference numbers of your file/ receipt if any</label>
         <input type="text" id="reference_no" name="reference_no" placeholder="" class="extrafields">
         </div></div>
 
@@ -169,7 +102,7 @@ form .error {
           <div class="col-md-4">
           <input type="file" name="evidence[]" id="evidence" placeholder="Choose files" multiple > </div>
           <div class="col-md-8">
-          <input type="button" id="evidence_submit" value='Upload' class="btn" style="width:6rem; background-color:#e5e7eb"></div></div>
+          <input type="button" id="evidence_submit" value='Upload' class="btn-quiet"></div></div>
           @error('evidence')
           <div class="alert alert-danger mt-1 mb-1">{{ $message }}</div>
           @enderror
@@ -187,28 +120,28 @@ form .error {
         <label for="correct_information">I confirm the above information is true and correct to the best of my knowledge</label>
         <input type="checkbox" checked id="correct_information" name="correct_information" value="1">
 
-        <input type="submit" id="submit" name="submit" class="btn btn-primary" value="Submit" >
+        <input type="submit" id="send_rating" class="btn-main" value="Submit rating" >
 
         </form>
 
 <!-- The Modal -->
-<div id="myModal" class="modal">
+<div id="myModal" class="modal-box">
   <!-- Modal content -->
-  <div class="modal-content">
-    <span class="close">&times;</span>
+  <div class="modal-inner">
+    <button type="button" class="close" aria-label="Close">&times;</button>
     <h3>How this works.</h3>
     
     1. You report <br>
     2. Volunteers review the report <br>
-    3. Volunteers submits reports for each organization <br>
-    4. We send a copy of reports to higher authorities if relavant. <br><br>
+    3. Volunteers submit reports for each organization <br>
+    4. We send a copy of reports to higher authorities if relevant. <br><br>
 
     * Our process is entirely voluntary and may not be active on some occasions. 
   </div>
 </div>
 
 <!-- end top divs -->
-</div></div></div></div>
+</div>
 </x-app-layout>
 
 
@@ -368,19 +301,24 @@ $('#evidence_submit').click(function(){
 
    // AJAX request
    $.ajax({
-     url: "/upload-evidence", 
+     url: "{{ url(app()->getLocale().'/upload-evidence') }}", 
      type: 'post',
      data: form_data,
      dataType: 'json',
      headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')},
      contentType: false,
      processData: false,
+     error: function () { $('#preview').text('Upload failed. Use images, PDF or Office files up to 10 MB each.'); },
      success: function (response) {
        for(var index = 0; index < response.length; index++) {
          var src = response[index];
          // console.log(src.path)
          // Add img element in <div id='preview'>
-         $('#preview').append('<div class="preview_column"><img src="/'+src.path+'" width="50px;" height="50px"><input type="hidden" name="evidence_path[]" value="/'+src.path+'"></div>');
+var item = $('<div class="preview_column">');
+         if (/\.(jpe?g|png|gif|webp)$/i.test(src.path)) item.append($('<img alt="" width="50" height="50">').attr('src', '/' + src.path));
+         item.append($('<span>').text(src.title));
+         item.append($('<input type="hidden" name="evidence_path[]">').val('/' + src.path));
+         $('#preview').append(item);
        }
 
      }

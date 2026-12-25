@@ -1,10 +1,9 @@
+@section('title', 'Verify your email')
 <x-guest-layout>
     <x-auth-card>
-        <x-slot name="logo">
-        <a href="{{ route('home', app()->getLocale()) }}" title="Home Page"> <img src="/webuildlk-logo.png" width="70px;" height="70px"> </a>
-        </x-slot>
+        <h1>Verify your email</h1>
 
-        <div class="mb-4 text-sm text-gray-600">
+        <div>
             {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
         </div>
 
@@ -28,7 +27,7 @@
             <form method="POST" action="{{ route('logout', app()->getLocale()) }}">
                 @csrf
 
-                <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900">
+                <button type="submit">
                     {{ __('Logout') }}
                 </button>
             </form>

@@ -1,24 +1,8 @@
 @section('title', 'Add Organization')
 <x-app-layout>
-   <x-slot name="header">
-       <div class="row"> 
-       <div class="col-md-6"> Add organization</div> 
-     
-   </x-slot>
-
-    <div class="py-12">
-    
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-        Add a new organization and rate it's performance
-        </h2> </div>
-
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-               
-            <div class="container mt-4">
-   <!-- Validation Errors -->
-   <x-auth-validation-errors class="mb-4" :errors="$errors" />
+    <header class="page-head"><div class="wrap"><h1>Add a new organization and rate its performance</h1></div></header>
+    <div class="wrap narrow">
+    <x-auth-validation-errors class="mb-4" :errors="$errors" />
    
     <form id="add-todo" method="post" action="{{ route('post-organization', app()->getLocale()) }}"> 
       @csrf
@@ -31,7 +15,7 @@
 
       <div class="form-group">
         <label for="description">Description</label>
-        <input type="text" name="description" class="form-control" id="formGroupExampleInput" placeholder="Please enter ta brief description">
+        <input type="text" name="description" class="form-control" id="formGroupExampleInput" placeholder="Please enter a brief description">
         <span class="text-danger">{{ $errors->first('description') }}</span>
       </div> 
 
@@ -80,7 +64,7 @@
         <option value="Semi-Government">Semi-Government</option>
         <option value="Public-Private">Public-Private Partnership</option>
         <option value="Private">Private</option>
-        <select>
+        </select>
         <span class="text-danger">{{ $errors->first('org_type') }}</span>
       </div>
 
@@ -115,11 +99,8 @@
       </div> -->
 
       <div class="form-group">
-       <button type="submit" class="btn btn-success" id="btn-send">Submit</button>
+       <button type="submit" class="btn-main" id="btn-send">Submit</button>
       </div>
     </form>
- 
-    </div>
-    </div>
     </div>
 </x-app-layout>

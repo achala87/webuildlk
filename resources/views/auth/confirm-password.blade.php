@@ -1,10 +1,9 @@
+@section('title', 'Confirm your password')
 <x-guest-layout>
     <x-auth-card>
-        <x-slot name="logo">
-        <a href="{{ route('home', app()->getLocale()) }}" title="Home Page"> <img src="/webuildlk-logo.png" width="70px;" height="70px"> </a>
-        </x-slot>
+        <h1>Confirm your password</h1>
 
-        <div class="mb-4 text-sm text-gray-600">
+        <div>
             {{ __('This is a secure area of the application. Please confirm your password before continuing.') }}
         </div>
 
@@ -18,7 +17,7 @@
             <div>
                 <x-label for="password" :value="__('Password')" />
 
-                <x-input id="password" class="block mt-1 w-full"
+                <x-input id="password" 
                                 type="password"
                                 name="password"
                                 required autocomplete="current-password" />

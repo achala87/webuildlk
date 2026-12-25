@@ -1,121 +1,52 @@
-
-@section('title', 'Read Article')
+@section('title', 'Articles')
 @section('page_description', 'Citizen patriot gathering to develop a corruption free and sustainable sri lanka. This page lists articles written by buildlk contributors.')
-@section('page_keywords', 'sri lanka, corruption free, fight corruption sri lanka, new politicial vision for sri lanka')
-@section('author', 'Achala Arunalu')
-
-<x-article-layout>
-       
-      <div class="container"> 
-      
-      <div class="row" style="margin: 0 auto;">    
-        <form style="display: flex; flex-direction: row;" action="{{ route('article_search', app()->getLocale() ) }}" method="GET" role="search">
-		          <div class="col-lg-2 col-md-2 col-sm-2">
-                  <div class="btn-group">
-                    <button class="btn btn-secondary dropdown-toggle" style="flex:" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
-                      Category
-                    </button>
-                    <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Economy']) }}">Economy</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Environment']) }}">Environment</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'War and Peace']) }}">War and Peace</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Sustainable Development']) }}">Sustainable Development</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Agriculture']) }}">Agriculture</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'ICT']) }}">ICT</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Healthcare']) }}">Healthcare</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Security']) }}">Security</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Fisheries']) }}">Fisheries</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Cities and Colonization']) }}">Cities and Colonization</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Services Economy']) }}">Services Economy</a></li>
-                      <li><a class="dropdown-item" href="{{ route('article_search', app()->getLocale(), ['search'=>'Industry - Value Added Production']) }}">Industry - Value Added Production</a></li>
-                    </ul>
-                </div>
-              </div>
-                <div class="col-lg-9 col-md-8 col-sm-8"> 
-                  <input type="text" class="form-control" name="search_term" placeholder="Search term in article content...">
-                </div>
-                <div class="col-lg-1 col-md-2 col-sm-2">  
-                  <button class="btn btn-light" type="submmit">Search<span class="glyphicon glyphicon-search"></span></button>
-                </div>
-              </form>
+@section('page_keywords', 'sri lanka, corruption free, fight corruption sri lanka, new political vision for sri lanka')
+@php
+    $loc = app()->getLocale();
+    $term = request('search_term');
+    $category = request()->route('search');
+    $filtered = filled($term) || filled($category);
+@endphp
+<x-app-layout>
+    <header class="page-head">
+        <div class="wrap">
+            <h1>United for Sri Lanka</h1>
+            <p class="lead">Professionals and academia share tangible activities and processes to develop a peaceful, prosperous, healthy, sustainably developed and vibrant nation free of corruption we proudly call Sri Lanka.</p>
+        </div>
+    </header>
+    <div class="wrap">
+        <div class="filters">
+            <form action="{{ route('article_search', $loc) }}" method="GET" role="search">
+                <input class="form-control" type="search" name="search_term" value="{{ $term }}" placeholder="Search the articles" aria-label="Search the articles">
+                <button class="btn-main" type="submit">Search</button>
+            </form>
+            <nav aria-label="Categories">
+                <a href="{{ route('articles', $loc) }}" @if (! $filtered) aria-current="true" @endif>All</a>
+                @foreach ($categories ?? [] as $cat)
+                    <a href="{{ route('article_search', [$loc, $cat]) }}" @if ($category === $cat) aria-current="true" @endif>{{ $cat }}</a>
+                @endforeach
+            </nav>
         </div>
 
-
-      
-      <div class="row"> 
-      <div class="col-md-12" style="margin:0px auto; width: 100%; margin-top:0.5rem; text-align:center;">
-      <div class="bg-white overflow-hidden shadow-sm p-1 bg-white border-b border-gray-200">
-        
-      
-      <div class="container col-xxl-8 px-4 py-0">
-    <div class="row flex-lg-row-reverse align-items-center g-5 py-1">
-      <div class="col-10 col-sm-8 col-lg-6">
-        <img src="/webuildlk-logo.png" class="d-block mx-lg-auto img-fluid" alt="logo" width="300" height="200" loading="lazy">
-      </div>
-      <div class="col-lg-6">
-        <h1 class="display-5 fw-bold lh-1 mb-3">United for Sri Lanka</h1>
-        <p class="lead">Professionals and academia share tangible activities and processeses to develop a peaceful, properous, healthy, sustainably developed  and vibrant nation free of corruption we proudly call Sri Lanka.</p>
-       
-      </div>
-    </div>
-  </div>
-
-<?php $checkFeatured = 0 ?>
-
-        @isset($articles)
-        <!-- <div class="mt-10 max-w-xl mx-auto"> -->
-        <div class="row mb-2">
-        <?php $articleImg; ?>
-        @foreach($articles as $article)
-        <?php $articleImg = ""; ?>
-          @isset($article->category)
-          @foreach(json_decode($article->category) as $tag)
-            
-           <?php $articleImg = !empty($article->image) ? "/storage/".$article->image : "/storage/image/buildlklogo.jpg" ?>
-
-            @if($tag == "featured")
-            <div class="col-md-6 ">
-        <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-        <div class="col p-4 d-flex flex-column position-static bg-dark">
-            <strong class="d-inline-block mb-2 text-primary"></strong>
-            <h3 class="mb-0 text-white">{{ $article->title }}</h3>
-              
-              <div class="mb-1 text-muted">Posted: {{ $article->created_at->diffForHumans() }}</div>
-              <div class="mb-1 text-muted">Author: {{ $article->user->name }}</div>
-              <p class="card-text mb-auto">{!! nl2br(e($article->seo_description)) !!}</p>
-              <a href="{{ url(app()->getLocale()."/read-article/{$article->slug}")  }}" class="stretched-link">Continue reading</a>
-          </div>
-          <div class="col-auto d-none d-lg-block">
-            <img class="bd-placeholder-img" width="150" height="175" src="{{!! $articleImg !!}}" role="img" focusable="false">
-          </div>
-        </div>
-        </div>
-            <?php $checkFeatured = 1 ?>
-            @break
-            @endif
-        @endforeach  
-        @endisset
-        
-        @if($checkFeatured == 0)
-        <div class="col-md-6">
-        <div class="row g-0 border rounded overflow-hidden flex-md-row mb-4 shadow-sm h-md-250 position-relative">
-        <div class="col p-4 d-flex flex-column position-static">
-            <strong class="d-inline-block mb-2 text-primary"></strong>
-            <h3 class="mb-0">{{ $article->title }}</h3>
-              
-              <div class="mb-1 text-muted">Posted: {{ $article->created_at->diffForHumans() }}</div>
-              <div class="mb-1 text-muted">Author: {{ $article->user->name }}</div>
-              <p class="card-text mb-auto">{!! nl2br(e($article->seo_description)) !!}</p>
-              <a href="{{ url(app()->getLocale()."/read-article/{$article->slug}")  }}" class="stretched-link">Continue reading</a>
-          </div>
-          <div class="col-auto d-none d-lg-block">
-            <img class="bd-placeholder-img" width="150" height="175" src="{{ $articleImg }}" role="img" focusable="false">
-          </div>
-        </div>
-        </div>
+        @if ($filtered)
+            <p class="note">{{ $articles->count() }} {{ Str::plural('article', $articles->count()) }} {{ filled($term) ? 'matching "'.$term.'"' : 'in '.$category }}</p>
         @endif
-        <?php $checkFeatured = 0 ?>
-        @endforeach
+
+        <div class="articles {{ $filtered ? '' : 'with-lead' }}">
+            @forelse ($articles as $article)
+                <article>
+                    <img src="{{ $article->image ? '/storage/'.$article->image : '/webuildlk-logo.png' }}" alt="" loading="lazy">
+                    <div>
+                        <h2><a href="{{ route('read-article', [$loc, $article->slug]) }}">{{ $article->title }}</a></h2>
+                        <p class="meta">{{ $article->user->name ?? 'BuildLK' }}, {{ $article->created_at->format('j F Y') }}</p>
+                        @if ($article->seo_description)
+                            <p>{{ $article->seo_description }}</p>
+                        @endif
+                    </div>
+                </article>
+            @empty
+                <p>Nothing found. Try another word, or <a href="{{ route('articles', $loc) }}">see all articles</a>.</p>
+            @endforelse
         </div>
-        @endisset
-     </x-article-layout>
+    </div>
+</x-app-layout>
