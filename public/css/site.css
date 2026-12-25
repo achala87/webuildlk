@@ -1,8 +1,6 @@
 /* BuildLK public site. Loaded after Bootstrap, which is kept only for form controls and alerts.
-   Type: Stick No Bills (headings) and Yaldevi (text), both by Mooniak, Sri Lanka. OFL licensed. */
+   Type: Yaldevi by Mooniak, Sri Lanka, bold for headings. OFL licensed. */
 
-@font-face { font-family: "Stick No Bills"; src: url(/fonts/stick-no-bills-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0000-00FF, U+2000-200B, U+200E-206F, U+20AC, U+2122; }
-@font-face { font-family: "Stick No Bills"; src: url(/fonts/stick-no-bills-sinhala-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; unicode-range: U+0964-0965, U+0D81-0DF4, U+200C-200D, U+25CC, U+111E1-111F4; }
 @font-face { font-family: "Yaldevi"; src: url(/fonts/yaldevi-latin-wght-normal.woff2) format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-200B, U+200E-206F, U+20AC, U+2122; }
 @font-face { font-family: "Yaldevi"; src: url(/fonts/yaldevi-sinhala-wght-normal.woff2) format("woff2"); font-weight: 200 700; font-display: swap; unicode-range: U+0964-0965, U+0D81-0DF4, U+200C-200D, U+25CC, U+111E1-111F4; }
 
@@ -19,11 +17,11 @@
 /* Base */
 html { scroll-padding-top: 1rem; }
 body { font-family: "Yaldevi", "Noto Sans Sinhala", system-ui, sans-serif; font-size: 1.125rem; line-height: 1.6; color: var(--ink); background: #fff; }
-h1, h2, h3 { font-family: "Stick No Bills", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 600; line-height: 1.12; color: var(--ink); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(2.1rem, 1.3rem + 3.4vw, 3.9rem); }
+h1, h2, h3 { font-family: "Yaldevi", "Noto Sans Sinhala", system-ui, sans-serif; font-weight: 700; line-height: 1.15; letter-spacing: -.015em; color: var(--ink); text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 1.3rem + 2.9vw, 3.5rem); }
 h2 { font-size: 1.75rem; }
 h3 { font-size: 1.35rem; }
-:lang(si) :is(h1, h2, h3) { line-height: 1.35; }
+:lang(si) :is(h1, h2, h3) { line-height: 1.35; letter-spacing: 0; }
 :lang(si) h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.9rem); }
 p { margin: 0 0 1rem; }
 a { color: var(--blue); text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -72,7 +70,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .landuse figure { margin: 0; }
 .landuse svg { display: block; width: 100%; height: auto; }
 .landuse figcaption { max-width: 42ch; margin-top: .75rem; }
-.landuse strong { display: block; font: 600 1.5rem/1.2 "Stick No Bills", sans-serif; }
+.landuse strong { display: block; font: 700 1.5rem/1.2 "Yaldevi", sans-serif; }
 .landuse + .note { margin: 1rem 0 3.5rem; }
 .landuse .f { fill: #dfe7dc; } .landuse .u { fill: #cfd6dc; } .landuse .g { fill: #a9d0b0; }
 .landuse .t { fill: var(--leaf); } .landuse .l { fill: #0c3560; } .landuse .r { fill: var(--blue); } .landuse .p { fill: var(--sun); }
@@ -109,7 +107,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .minerals { width: 100%; border-collapse: collapse; }
 .minerals th, .minerals td { text-align: left; vertical-align: top; padding: 1.1rem 1.5rem 1.1rem 0; border-bottom: 1px solid var(--line); }
 .minerals thead th { font-weight: 600; color: var(--grey); border-bottom: 6px solid var(--ink); }
-.minerals tbody th { font: 600 1.6rem/1.1 "Stick No Bills", sans-serif; width: 22%; }
+.minerals tbody th { font: 700 1.6rem/1.1 "Yaldevi", sans-serif; width: 22%; }
 .minerals td:nth-child(2) { width: 32%; }
 
 /* Pledges */
@@ -134,7 +132,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { display: grid; grid-template-columns: 9rem 1fr; gap: 0 2rem; }
 .timeline time { color: var(--grey); padding-bottom: 2.5rem; }
-.timeline b { display: block; font: 600 2.2rem/1 "Stick No Bills", sans-serif; color: var(--ink); }
+.timeline b { display: block; font: 700 2.2rem/1 "Yaldevi", sans-serif; color: var(--ink); }
 .timeline p { position: relative; margin: 0; padding: .3rem 0 2.5rem 2rem; border-left: 6px solid var(--ink); }
 .timeline p::before { content: ""; position: absolute; left: -14px; top: .5rem; width: 22px; height: 22px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 5px #fff; }
 .timeline li:last-child p { border-color: transparent; }
@@ -166,7 +164,7 @@ a:hover { color: var(--ink); text-decoration-thickness: 2px; }
 .prose table { display: block; overflow-x: auto; }
 /* Article text pasted from Word/Docs carries its own fonts and sizes; use the site's instead */
 .story .prose :is(p, li, span, h1, h2, h3, div, strong) { font-family: inherit !important; font-size: inherit !important; line-height: inherit !important; white-space: normal !important; background: none !important; color: inherit !important; }
-.story .prose :is(h1, h2, h3) { font-family: "Stick No Bills", sans-serif !important; font-size: 1.6rem !important; line-height: 1.25 !important; }
+.story .prose :is(h1, h2, h3) { font-family: "Yaldevi", sans-serif !important; font-size: 1.6rem !important; line-height: 1.25 !important; }
 .story .prose p, .story .prose li { margin-block: 0 1rem !important; }
 .around { display: flex; justify-content: space-between; gap: 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 6px solid var(--ink); }
 .around a { flex: 0 1 46%; }
@@ -214,7 +212,7 @@ label { font-weight: 500; margin: 0 0 .35rem; }
 /* Footer */
 .site-foot { margin-top: clamp(3.5rem, 8vw, 6rem); background: var(--ink); color: #fff; padding: 2.75rem 0; }
 .site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; }
-.foot-line { font: 500 1.6rem/1.25 "Stick No Bills", sans-serif; max-width: 30ch; margin: 0; }
+.foot-line { font: 700 1.6rem/1.25 "Yaldevi", sans-serif; max-width: 30ch; margin: 0; }
 .site-foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .site-foot a { color: #fff; }
 

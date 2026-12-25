@@ -19,7 +19,6 @@
     <meta property="og:image" content="@yield('og_image', asset('webuildlk-logo.png'))">
     <meta name="twitter:card" content="summary">
 
-    <link rel="preload" href="/fonts/stick-no-bills-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/yaldevi-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
