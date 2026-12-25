@@ -36,12 +36,11 @@ Route::get('/logintoplatform', function () {
 
 Route::post('upload_article_image', [ArticleController::class, 'upload_article_image'])->middleware(['auth', 'admin'])->name('upload-image');
 
-// Google and Apple sign-in for the public
-Route::middleware(['guest', 'throttle:30,1'])->prefix('auth/{provider}')->where(['provider' => 'google|apple'])->group(function () {
+// Google sign-in for the public
+Route::middleware(['guest', 'throttle:30,1'])->prefix('auth/{provider}')->where(['provider' => 'google'])->group(function () {
     Route::get('/', [SocialLoginController::class, 'redirect'])->name('social.redirect');
     Route::get('callback', [SocialLoginController::class, 'callback'])->name('social.callback');
 });
-Route::post('auth/apple/callback', [SocialLoginController::class, 'appleReturn'])->middleware('throttle:30,1');
 
 
 

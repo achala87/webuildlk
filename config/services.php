@@ -30,20 +30,11 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
-    // Public sign-in. A button appears once its keys are set.
+    // Public sign-in with Google. The button appears once the keys are set.
     'google' => [
         'client_id' => env('GOOGLE_CLIENT_ID'),
         'client_secret' => env('GOOGLE_CLIENT_SECRET'),
         'redirect' => rtrim(env('APP_URL', 'http://localhost'), '/').'/auth/google/callback',
-    ],
-
-    'apple' => [
-        'client_id' => env('APPLE_CLIENT_ID'), // the Services ID
-        'client_secret' => null, // generated from the private key
-        'team_id' => env('APPLE_TEAM_ID'),
-        'key_id' => env('APPLE_KEY_ID'),
-        'private_key' => str_replace('\\n', "\n", (string) env('APPLE_PRIVATE_KEY')),
-        'redirect' => rtrim(env('APP_URL', 'http://localhost'), '/').'/auth/apple/callback',
     ],
 
 ];

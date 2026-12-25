@@ -31,7 +31,7 @@ class SocialLoginTest extends TestCase
 
     public function test_buttons_only_show_when_keys_are_set()
     {
-        $this->get('/en/login')->assertSee('Continue with Google')->assertDontSee('Continue with Apple');
+        $this->get('/en/login')->assertSee('Continue with Google');
         $this->get('/auth/apple')->assertNotFound();
         config(['services.google.client_secret' => null]);
         $this->get('/en/register')->assertOk()->assertDontSee('Continue with Google');
@@ -41,17 +41,6 @@ class SocialLoginTest extends TestCase
     {
         $this->assertStringStartsWith('https://accounts.google.com/', $this->get('/auth/google')->headers->get('Location'));
         $this->get('http://www.other.test/auth/google?language=si')->assertRedirect('http://localhost/auth/google?language=si');
-    }
-
-    public function test_redirects_to_apple_with_a_signed_configuration()
-    {
-        openssl_pkey_export(openssl_pkey_new(['private_key_type' => OPENSSL_KEYTYPE_EC, 'curve_name' => 'prime256v1']), $key);
-        config(['services.apple' => ['client_id' => 'org.buildlk.web', 'client_secret' => null, 'team_id' => 'T', 'key_id' => 'K', 'private_key' => $key, 'redirect' => 'http://localhost/auth/apple/callback']]);
-        $this->get('/en/login')->assertSee('Continue with Apple');
-        $to = $this->get('/auth/apple')->headers->get('Location');
-        $this->assertStringStartsWith('https://appleid.apple.com/auth/authorize', $to);
-        $this->assertStringContainsString('response_mode=form_post', $to);
-        $this->post('/auth/apple/callback', ['code' => 'c', 'state' => 's', 'user' => '{"name":{"firstName":"A"}}'])->assertStatus(303)->assertRedirect('/auth/apple/callback?code=c&state=s');
     }
 
     public function test_new_person_gets_a_public_account_and_comes_back_to_it()

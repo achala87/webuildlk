@@ -7,26 +7,25 @@ use App\Models\SocialAccount;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 use Laravel\Socialite\Facades\Socialite;
 
 /**
- * Google and Apple sign-in for the public: pledges, ratings and organizations.
+ * Google sign-in for the public: pledges, ratings and organizations.
  * Articles are written in the admin panel, and admins must use their password,
  * so nobody reaches the articles through this controller.
  */
 class SocialLoginController extends Controller
 {
-    public const PROVIDERS = ['google' => 'Google', 'apple' => 'Apple'];
+    public const PROVIDERS = ['google' => 'Google'];
 
     /** Providers whose keys are set; only these get a button. */
     public static function enabled(): array
     {
         return array_filter(self::PROVIDERS, fn ($label, $key) => filled(config("services.$key.client_id"))
-            && filled(config($key === 'apple' ? 'services.apple.private_key' : 'services.google.client_secret')), ARRAY_FILTER_USE_BOTH);
+            && filled(config("services.$key.client_secret")), ARRAY_FILTER_USE_BOTH);
     }
 
     public function redirect(Request $request, string $provider)
@@ -45,17 +44,6 @@ class SocialLoginController extends Controller
         return Socialite::driver($provider)->redirect();
     }
 
-    /** Apple answers with a cross-site POST, which arrives without our session cookie. Reload it as a GET. */
-    public function appleReturn(Request $request)
-    {
-        // Apple sends the name only once; keep it out of the address
-        if (is_string($request->input('user')) && strlen($request->input('user')) < 2000) {
-            Cache::put('apple_name:'.hash('sha256', (string) $request->input('state')), $request->input('user'), 300);
-        }
-
-        return redirect()->route('social.callback', ['provider' => 'apple'] + $request->only('code', 'state', 'error'), 303);
-    }
-
     public function callback(Request $request, string $provider)
     {
         abort_unless(array_key_exists($provider, self::enabled()), 404);
@@ -65,10 +53,6 @@ class SocialLoginController extends Controller
 
         if ($request->filled('error') || ! $request->filled('code')) {
             return $fail("$label sign-in was cancelled. Try again, or use your email and password.");
-        }
-
-        if ($provider === 'apple' && $name = Cache::pull('apple_name:'.hash('sha256', (string) $request->input('state')))) {
-            $request->merge(['user' => $name]);
         }
 
         try {
