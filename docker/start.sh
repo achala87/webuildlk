@@ -17,6 +17,10 @@ APP_KEY="$(cat /data/app.key)"; export APP_KEY
 ln -sfn /data/uploads storage/app/public
 ln -sfn /data/uploads public/storage
 mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views
+# One-time copy of the live data before the 25 Dec 2026 update removes repeated pledges
+BACKUP=/data/before-redesign-2026-12-25.sqlite
+[ -f "$BACKUP" ] || php -r '(new PDO("sqlite:".$argv[1]))->exec("VACUUM INTO ".chr(39).$argv[2].chr(39));' /data/buildlk.sqlite "$BACKUP"
+[ -s "$BACKUP" ] || { echo "Backup failed, not updating"; exit 1; }
 php artisan migrate --force
 php artisan optimize || php artisan optimize:clear
 exec frankenphp php-server --root public --listen ":$PORT"
